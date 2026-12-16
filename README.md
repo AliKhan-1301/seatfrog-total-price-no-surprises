@@ -2,6 +2,8 @@
 
 A strategic analysis of a customer experience problem at Seatfrog, the UK rail technology company, and a commercially viable fix that leaves the auction model intact.
 
+**Interactive dashboard:** https://alikhan-1301.github.io/seatfrog-total-price-no-surprises/ · **Short version:** [SUMMARY.md](SUMMARY.md)
+
 ---
 
 ## 1. Company background

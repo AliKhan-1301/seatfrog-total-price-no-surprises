@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seatfrog: Total Price, No Surprises</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#14202e;--muted:#5b6878;--line:#dde2e8;--accent:#0f6e5c;--accent-soft:#e3f2ee;--warn:#b4531a;--warn-soft:#fbeee4;--navy:#14202e}
+@media (prefers-color-scheme:dark){:root{--bg:#0e151d;--panel:#16202b;--ink:#e7ecf1;--muted:#97a4b3;--line:#283544;--accent:#4cc3a5;--accent-soft:#163a33;--warn:#f0a06a;--warn-soft:#3a2618;--navy:#0a1017}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:28px 16px 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{margin:0 0 4px;font-size:26px;letter-spacing:-.01em}
+header p{margin:0 0 18px;color:#b9c4d0;max-width:720px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;color:#b9c4d0;padding:10px 14px;font:inherit;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button[aria-selected=true]{color:#fff;border-color:#4cc3a5}
+main{padding:24px 0 48px}
+section[hidden]{display:none}
+h2{font-size:19px;margin:0 0 6px}
+.lede{color:var(--muted);margin:0 0 20px;max-width:760px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.card h3{margin:0 0 6px;font-size:15px}
+.card p{margin:0;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:4px;margin-bottom:8px}
+.t-fact{background:var(--accent-soft);color:var(--accent)}
+.t-interp{background:#e6ebf5;color:#2d4a7a}
+.t-illus{background:var(--warn-soft);color:var(--warn)}
+@media (prefers-color-scheme:dark){.t-interp{background:#1e2b40;color:#9db8e6}}
+blockquote{margin:0 0 20px;padding:14px 18px;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0;font-size:16px}
+.stages{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:20px;font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.two{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+ul.plain{margin:0;padding-left:18px}
+ul.plain li{margin:4px 0}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+label span{float:right;font-weight:400;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.screen{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.screen .big{font-size:24px;font-weight:700}
+.screen small{color:var(--muted)}
+.bars{margin-top:12px}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.bar i{display:block;height:14px;border-radius:3px;background:var(--accent);transition:width .25s}
+.bar.over i{background:var(--warn)}
+.bar b{min-width:46px;text-align:right}
+.bar em{font-style:normal;color:var(--muted);min-width:118px}
+.gap{margin-top:10px;font-weight:600}
+.gap.bad{color:var(--warn)}.gap.ok{color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+tr.dim td{opacity:.35}
+tr.hit td{background:var(--accent-soft)}
+td.dot{text-align:center;font-weight:700;color:var(--accent)}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding:16px 0 32px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Total Price, No Surprises</h1>
+    <p>Seatfrog customer experience analysis: why customers are surprised at the invitation, bid and outcome stages, and a fix that keeps the auction model intact.</p>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+      <button role="tab" data-tab="journey" aria-selected="false">Journey</button>
+      <button role="tab" data-tab="price" aria-selected="false">Price simulator</button>
+      <button role="tab" data-tab="map" aria-selected="false">Causes and fixes</button>
+      <button role="tab" data-tab="risks" aria-selected="false">Risks and validation</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="overview" role="tabpanel">
+  <h2>The problem</h2>
+  <blockquote>At the invitation, bidding and outcome stages, customers cannot reliably predict what they will pay or what will happen, and Seatfrog absorbs customer dissatisfaction even when railway operators contribute to the outcome.</blockquote>
+  <div class="grid">
+    <div class="card"><span class="tag t-interp">Interpretation</span><h3>Not a company-wide trust problem</h3><p>Ratings on Trustpilot, Google Play and the App Store are relatively strong. Friction is concentrated at specific points in the journey.</p></div>
+    <div class="card"><span class="tag t-fact">Public evidence</span><h3>£3 fee shown separately</h3><p>The mandatory platform fee has historically been added after the headline price, so the first number customers see is not what they pay.</p></div>
+    <div class="card"><span class="tag t-fact">Regulation</span><h3>Drip pricing is enforced</h3><p>Since 6 April 2025, s.230 DMCC Act 2024 requires mandatory fees in the headline price. CMA guidance (CMA209) applies this to platform service fees.</p></div>
+    <div class="card"><span class="tag t-interp">Recommendation</span><h3>Show the total, cap the commitment</h3><p>All-in pricing, a maximum-commitment screen, clear outcomes and a guarded withdrawal window. Auction and fee both stay.</p></div>
+  </div>
+  <p class="note">Labels: <span class="tag t-fact">Public evidence</span> from reviews, forums or regulation. <span class="tag t-interp">Interpretation</span> is our analysis. <span class="tag t-illus">Illustrative</span> numbers are inputs you control, not Seatfrog data.</p>
+</section>
+
+<section id="journey" role="tabpanel" hidden>
+  <h2>Where surprises happen</h2>
+  <p class="lede">Pick a stage to see what goes wrong today and what changes under the proposal.</p>
+  <div class="stages" id="stageBtns"></div>
+  <div class="two">
+    <div class="card"><span class="tag t-fact">Today</span><h3>What customers experience</h3><ul class="plain" id="stageNow"></ul></div>
+    <div class="card"><span class="tag t-interp">Proposed</span><h3>What changes</h3><ul class="plain" id="stageFix"></ul></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Who is hit hardest</h3><p id="stageWho"></p></div>
+</section>
+
+<section id="price" role="tabpanel" hidden>
+  <h2>Price simulator</h2>
+  <p class="lede">Move the sliders to see the gap between the price a customer anchors on and what they can end up paying, under today's display and under all-in pricing.</p>
+  <div class="two">
+    <div class="card">
+      <span class="tag t-illus">Illustrative inputs</span>
+      <label for="inv">Invitation price (before fee) <span id="invV"></span></label>
+      <input type="range" id="inv" min="5" max="80" value="29">
+      <label for="max">Customer's maximum bid <span id="maxV"></span></label>
+      <input type="range" id="max" min="5" max="120" value="35">
+      <label for="win">Winning price <span id="winV"></span></label>
+      <input type="range" id="win" min="5" max="120" value="33">
+      <label for="fee">Platform fee <span id="feeV"></span></label>
+      <input type="range" id="fee" min="0" max="10" value="3">
+      <p class="note">The £3 fee is the publicly reported figure. Other values are examples. Fee is treated as one charge per upgrade.</p>
+    </div>
+    <div>
+      <div class="screen" style="margin-bottom:12px">
+        <small>Today: invitation shows</small>
+        <div class="big" id="todayHead"></div>
+        <div class="bars" id="todayBars"></div>
+        <div class="gap" id="todayGap"></div>
+      </div>
+      <div class="screen">
+        <small>Proposed: invitation shows</small>
+        <div class="big" id="newHead"></div>
+        <small id="newCommit"></small>
+        <div class="bars" id="newBars"></div>
+        <div class="gap" id="newGap"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map" role="tabpanel" hidden>
+  <h2>Root causes and the fixes that address them</h2>
+  <p class="lede">Select an intervention to highlight the root causes it targets.</p>
+  <div class="stages" id="fixBtns"></div>
+  <div class="card" id="fixDetail" style="margin-bottom:14px"></div>
+  <div class="scroll"><table id="matrix"></table></div>
+</section>
+
+<section id="risks" role="tabpanel" hidden>
+  <h2>Risks and what must be validated</h2>
+  <p class="lede">The diagnosis is a credible, evidence-supported hypothesis, not a quantified company-wide failure.</p>
+  <div class="scroll" style="margin-bottom:18px"><table>
+    <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>Higher headline prices reduce invitation click-through</td><td>A/B test all-in vs current display on invitations before full rollout</td></tr>
+      <tr><td>Withdrawal window used to probe auctions</td><td>Time cut-off before close, per-account limits, no withdrawal in the final stage</td></tr>
+      <tr><td>Operators resist outcome messages that reference them</td><td>Agree neutral wording jointly, e.g. "seat availability changed on this service"</td></tr>
+      <tr><td>Extra confirmation step adds friction</td><td>One screen only; track bid completion rate</td></tr>
+    </tbody></table></div>
+  <div class="two">
+    <div class="card"><span class="tag t-illus">Data not available</span><h3>Needs Seatfrog internal data</h3><ul class="plain">
+      <li>Share of winning bids where the final total exceeds the invitation price, and by how much</li>
+      <li>How much of that gap is fee versus bid escalation</li>
+      <li>Repeat-bid rate of first-time bidders who paid above their invitation price</li>
+      <li>Support contacts and refunds tied to pricing confusion, mistaken bids and operator fulfilment</li>
+      <li>Bid error and abandonment for VoiceOver users</li>
+      <li>Which touchpoints still show the fee separately today</li>
+    </ul></div>
+    <div class="card"><span class="tag t-interp">Proposed</span><h3>Success measures after launch</h3><ul class="plain">
+      <li>Repeat-bid rate among first-time bidders</li>
+      <li>Pricing-related support contacts per 1,000 transactions</li>
+      <li>Refund and dispute rate</li>
+      <li>Share of negative reviews mentioning price or unexpected charges</li>
+    </ul><p class="note">No baselines or targets are shown because none have been established.</p></div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Built from public reviews, forums and regulatory sources. No Seatfrog internal data is used. Full analysis in README.md.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const gbp = n => '£' + n.toFixed(0);
+
+// Tabs
+const tabs = document.querySelectorAll('[role=tab]');
+tabs.forEach(t => t.onclick = () => {
+  tabs.forEach(x => x.setAttribute('aria-selected', x === t));
+  document.querySelectorAll('[role=tabpanel]').forEach(p => p.hidden = p.id !== t.dataset.tab);
+});
+
+// Journey
+const stages = {
+  Invitation: {
+    now: ['Headline shows the price before the £3 fee', 'Bargain positioning sets a low anchor', 'Upgrade versus ticket, and First Class versus Standard Premium, can be unclear'],
+    fix: ['All-in price in emails, push notifications and listings: "from £32 total, including the £3 fee"', 'States plainly that this is an upgrade, not a train ticket'],
+    who: 'First-time bidders drawn in by a low price, and passengers who think an upgrade is a ticket.'
+  },
+  Bidding: {
+    now: ['No clear view of the most you can pay once fees are added', 'Bid increments and opening prices are poorly explained', 'Bids are irrevocable once the auction starts', 'VoiceOver users face a higher risk of mistaken bids'],
+    fix: ['Maximum-commitment screen: max bid, fee, max total, passengers, train', 'Protected 10-minute withdrawal window with anti-gaming guardrails', 'Warnings before a bid becomes binding; VoiceOver fixes'],
+    who: 'Customers buying multiple upgrades, first-time bidders and users of accessibility features.'
+  },
+  Outcome: {
+    now: ['Final charge can sit well above the price first seen', 'Operator-side inventory changes surface as Seatfrog failures', 'Unclear whether a charge or refund was made'],
+    fix: ['Result explains win or loss, final price, fee and whether another bidder went higher', 'Neutral note when operator inventory affected fulfilment', 'Clear charge or refund confirmation'],
+    who: 'Passengers hit by operator-side inventory or seat-allocation problems, including groups needing adjacent seats.'
+  }
+};
+const list = (el, items) => el.innerHTML = items.map(i => `<li>${i}</li>`).join('');
+const stageBtns = $('stageBtns');
+Object.keys(stages).forEach((k, i) => {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.textContent = `${i + 1}. ${k}`;
+  b.onclick = () => {
+    stageBtns.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    list($('stageNow'), stages[k].now); list($('stageFix'), stages[k].fix); $('stageWho').textContent = stages[k].who;
+  };
+  stageBtns.appendChild(b);
+});
+stageBtns.firstChild.click();
+
+// Price simulator
+function bars(el, rows, top) {
+  el.innerHTML = rows.map(([label, v, over]) =>
+    `<div class="bar${over ? ' over' : ''}"><em>${label}</em><i style="width:${Math.max(4, v / top * 60)}%"></i><b>${gbp(v)}</b></div>`).join('');
+}
+function price() {
+  const inv = +$('inv').value, fee = +$('fee').value;
+  const max = $('max'), win = $('win');
+  if (+max.value < inv) max.value = inv;               // cannot bid below the opening price
+  win.min = inv; win.max = max.value;                  // winning price sits between opening and max bid
+  if (+win.value > +max.value) win.value = max.value;
+  if (+win.value < inv) win.value = inv;
+  const m = +max.value, w = +win.value, paid = w + fee, cap = m + fee;
+  $('invV').textContent = gbp(inv); $('maxV').textContent = gbp(m); $('winV').textContent = gbp(w); $('feeV').textContent = gbp(fee);
+
+  $('todayHead').textContent = `Upgrade from ${gbp(inv)}`;
+  bars($('todayBars'), [['Price seen', inv], ['Actually paid', paid, true], ['Could have paid', cap, true]], cap);
+  const g1 = paid - inv;
+  $('todayGap').textContent = `Paid ${gbp(g1)} more than the price seen (+${Math.round(g1 / inv * 100)}%)`;
+  $('todayGap').className = 'gap bad';
+
+  const head = inv + fee;
+  $('newHead').textContent = `Upgrade from ${gbp(head)} total`;
+  $('newCommit').textContent = `Before bidding: "Your maximum total commitment is ${gbp(cap)}, including fees."`;
+  bars($('newBars'), [['Price seen', head], ['Actually paid', paid], ['Agreed maximum', cap]], cap);
+  const g2 = paid - head;
+  $('newGap').textContent = `Paid ${gbp(g2)} above the price seen, and never above the ${gbp(cap)} the customer confirmed`;
+  $('newGap').className = 'gap ok';
+}
+['inv', 'max', 'win', 'fee'].forEach(id => $(id).oninput = price);
+price();
+
+// Causes and fixes
+const causes = [
+  'Customers anchor on the invitation price, then pay more after bidding and fees',
+  'Bargain positioning sets low price expectations',
+  'The mandatory £3 platform fee has been shown separately',
+  'Three parties: Seatfrog owns the screen, operators influence inventory and seats',
+  'Bids are irrevocable once the auction starts',
+  'Help content does not explain increments, winning price or opening price'
+];
+const fixes = [
+  { name: 'All-inclusive pricing', hits: [0, 1, 2], text: 'Show the full payable amount, fee included, in invitations, push notifications, listings, bid screens, confirmations and receipts. Trade-off: headline prices look higher, which may lower click-through.' },
+  { name: 'Maximum-commitment confirmation', hits: [0, 4, 5], text: 'Before a bid binds, show max bid, fee, maximum total, passengers, train, that it is an upgrade not a ticket, and withdrawal terms.' },
+  { name: 'Transparent outcomes', hits: [3, 5], text: 'Explain win or loss, final price, fee, whether another bidder went higher, whether operator inventory changed, and any charge or refund. Lets Seatfrog stop absorbing blame for operator-side outcomes.' },
+  { name: 'Mistake prevention and accessibility', hits: [4], text: 'A protected 10-minute withdrawal window with guardrails, binding-bid warnings, train and passenger checks, and VoiceOver fixes.' }
+];
+$('matrix').innerHTML = '<thead><tr><th>Root cause</th>' + fixes.map((f, i) => `<th>${i + 1}</th>`).join('') + '</tr></thead><tbody>' +
+  causes.map((c, r) => `<tr data-r="${r}"><td>${r + 1}. ${c}</td>` + fixes.map(f => `<td class="dot">${f.hits.includes(r) ? '●' : ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+const fixBtns = $('fixBtns');
+fixes.forEach((f, i) => {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.textContent = `${i + 1}. ${f.name}`;
+  b.onclick = () => {
+    fixBtns.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('fixDetail').innerHTML = `<span class="tag t-interp">Intervention ${i + 1}</span><h3>${f.name}</h3><p>${f.text}</p>`;
+    document.querySelectorAll('#matrix tbody tr').forEach(tr => tr.className = f.hits.includes(+tr.dataset.r) ? 'hit' : 'dim');
+  };
+  fixBtns.appendChild(b);
+});
+fixBtns.firstChild.click();
+</script>
+</body>
+</html>
